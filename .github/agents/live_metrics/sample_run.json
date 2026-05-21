@@ -1,0 +1,17 @@
+{
+  "use_case_id": "streamflix-swe-001",
+  "start_time": "2026-05-11T09:00:00Z",
+  "end_time": "2026-05-11T09:40:00Z",
+  "metrics": {
+    "total_orchestration_duration_seconds": 2400,
+    "human_approvals_count": 2,
+    "configuration_corrections_required": 1,
+    "first_time_success": true,
+    "reproducibility_score": 9,
+    "terraform_plan_status": "success",
+    "terraform_apply_status": "success",
+    "phase_durations": {"normalization":60, "mapping":90}
+  },
+  "challenges": ["SSH allowlist updated to operator IP"],
+  "deployment_summary": "StreamFlix VM deployed in swedencentral with NGINX"
+}

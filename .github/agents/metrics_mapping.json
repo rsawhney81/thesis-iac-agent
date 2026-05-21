@@ -1,0 +1,103 @@
+{
+  "$schema": "https://example.com/schemas/metrics-mapping-v1.json",
+  "version": "1.0",
+  "description": "Mapping of thesis metrics to orchestrator capture points for live performance metrics tracking.",
+  "thesis_references": [
+    "THESIS_SECTION_6_4_METRICS.md",
+    "THESIS_REALTIME_EVALUATION_SECTION.md"
+  ],
+  "ingestion_guidance": {
+    "preferred_method": "agent_emitted_json",
+    "file_sink": "./.github/agents/live_metrics/<run_id>.json",
+    "alternate_method": "agent_api_webhook",
+    "notes": "Agents should emit a JSON object matching the `metrics` paths below. For local runs, write per-run files into `.github/agents/live_metrics/` using a stable run-id." 
+  },
+  "metrics": [
+    {
+      "id": "total_orchestration_duration_seconds",
+      "name": "Total Orchestration Duration",
+      "json_path": "metrics.total_orchestration_duration_seconds",
+      "unit": "seconds",
+      "type": "timing",
+      "capture_phase": "end_to_end",
+      "capture_method": "calculation",
+      "formula": "end_time - start_time",
+      "validation": "<= 3600",
+      "thesis_section_ref": "6.4"
+    },
+    {
+      "id": "human_approvals_count",
+      "name": "Human Approvals Count",
+      "json_path": "metrics.human_approvals_count",
+      "unit": "count",
+      "type": "governance",
+      "capture_phase": "validation_and_approval",
+      "capture_method": "agent_emitted",
+      "validation": "integer >= 0",
+      "thesis_section_ref": "6.4"
+    },
+    {
+      "id": "configuration_corrections_required",
+      "name": "Configuration Corrections Required",
+      "json_path": "metrics.configuration_corrections_required",
+      "unit": "count",
+      "type": "reliability",
+      "capture_phase": "validation",
+      "capture_method": "agent_emitted",
+      "validation": "integer >= 0"
+    },
+    {
+      "id": "first_time_success",
+      "name": "First-Time Success",
+      "json_path": "metrics.first_time_success",
+      "unit": "boolean",
+      "type": "quality",
+      "capture_phase": "post_deploy",
+      "capture_method": "agent_emitted",
+      "validation": "boolean"
+    },
+    {
+      "id": "reproducibility_score",
+      "name": "Reproducibility Score",
+      "json_path": "metrics.reproducibility_score",
+      "unit": "score_1_10",
+      "type": "quality",
+      "capture_phase": "post_deploy",
+      "capture_method": "manual_or_agent",
+      "validation": "1..10"
+    },
+    {
+      "id": "terraform_plan_status",
+      "name": "Terraform Plan Status",
+      "json_path": "metrics.terraform_plan_status",
+      "unit": "enum",
+      "type": "validation",
+      "capture_phase": "plan",
+      "capture_method": "agent_emitted",
+      "allowed_values": ["success", "failed", "partial"],
+      "validation": "must be one of allowed_values"
+    },
+    {
+      "id": "terraform_apply_status",
+      "name": "Terraform Apply Status",
+      "json_path": "metrics.terraform_apply_status",
+      "unit": "enum",
+      "type": "deployment",
+      "capture_phase": "apply",
+      "capture_method": "agent_emitted",
+      "allowed_values": ["success", "failed"],
+      "validation": "must be one of allowed_values"
+    },
+    {
+      "id": "phase_durations",
+      "name": "Phase Durations",
+      "json_path": "metrics.phase_durations",
+      "unit": "seconds",
+      "type": "timing_map",
+      "capture_phase": "per_phase",
+      "capture_method": "agent_emitted",
+      "description": "Map of named phase to duration in seconds, e.g. {\"normalization\":60, \"mapping\":90}",
+      "validation": "all values >= 0"
+    }
+  ]
+}

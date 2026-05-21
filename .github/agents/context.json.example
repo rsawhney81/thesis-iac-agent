@@ -1,0 +1,12 @@
+{
+  "azure_subscription_id": "<REDACTED_SUBSCRIPTION_ID>",
+  "azure_tenant_id": "<REDACTED_TENANT_ID>",
+  "azure_client_id": "<REDACTED_CLIENT_ID>",
+  "ssh_public_key": "ssh-rsa AAAA... user@example.com",
+  "resource_naming_prefix": "mythesis-",
+  "default_tags": {
+    "Project": "MasterThesis",
+    "Environment": "Dev"
+  },
+  "github_repository_name": "https://github.com/rsawhney81/thesis-iac-agent.git"
+}
